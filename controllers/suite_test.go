@@ -17,6 +17,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/envtest"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
+	metricsserver "sigs.k8s.io/controller-runtime/pkg/metrics/server"
 
 	connectivityv1alpha1 "github.com/fredericrous/homelab/ddns-updater-operator/api/v1alpha1"
 )
@@ -94,7 +95,11 @@ var _ = BeforeSuite(func() {
 		},
 	})).To(Succeed())
 
-	k8sManager, err := ctrl.NewManager(cfg, ctrl.Options{Scheme: scheme.Scheme})
+	k8sManager, err := ctrl.NewManager(cfg, ctrl.Options{
+		Scheme: scheme.Scheme,
+		// Ephemeral port: the default :8080 clashes with any process holding it.
+		Metrics: metricsserver.Options{BindAddress: "127.0.0.1:0"},
+	})
 	Expect(err).ToNot(HaveOccurred())
 
 	err = (&DDNSRecordReconciler{
