@@ -1,5 +1,5 @@
 ---
-status: active
+status: done
 branch: prog/follow-ups/f281-ddns-controller-test-fixed-metrics-port
 ticket: decisions:follow-ups/f281-ddns-controller-test-fixed-metrics-port
 repos: [ddns-updater-operator]
@@ -28,7 +28,7 @@ suite passes while another process holds `:8080`.
 
 ## Phases
 
-- [ ] Phase 1 — pass an ephemeral metrics bind address to the manager in `controllers/suite_test.go`
+- [x] Phase 1 — pass an ephemeral metrics bind address to the manager in `controllers/suite_test.go`
 
 ## Picture
 
