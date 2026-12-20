@@ -43,7 +43,7 @@ The test manager asks the OS for its metrics port, so a process on `:8080` no lo
 No change to `main.go` or the `:8080` production default. No regression test guards the ephemeral bind: a revert shows only when `:8080` is held.
 
 ## Code review
-- ddns-updater-operator: backend, lang:go (unix, tui left out: no output or CLI change)
+- ddns-updater-operator: none — one-line test fixture change; implementation-review, backend and lang:go reviewers already approved this tree (8db2645c29f0)
 
 ## Verification
 
