@@ -97,7 +97,7 @@ var _ = BeforeSuite(func() {
 
 	k8sManager, err := ctrl.NewManager(cfg, ctrl.Options{
 		Scheme: scheme.Scheme,
-		// Ephemeral port: the default :8080 clashes with any process holding it.
+		// Ephemeral loopback port: avoids :8080 clashes.
 		Metrics: metricsserver.Options{BindAddress: "127.0.0.1:0"},
 	})
 	Expect(err).ToNot(HaveOccurred())
